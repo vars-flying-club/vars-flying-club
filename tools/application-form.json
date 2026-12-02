@@ -132,9 +132,9 @@
    "required": true
   },
   {
-   "label": "Previous Club Affiliations",
+   "label": "What flying clubs have you belonged to, if any",
    "type": "short_answer",
-   "required": true
+   "required": false
   },
   {
    "label": "Current member of any of the following:",
