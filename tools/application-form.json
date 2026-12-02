@@ -33,11 +33,6 @@
    "required": false
   },
   {
-   "label": "What is your primary reason for wanting to joinin a flying club?",
-   "type": "paragraph",
-   "required": false
-  },
-  {
    "label": "Year you obtained certificate",
    "type": "short_answer",
    "required": true
