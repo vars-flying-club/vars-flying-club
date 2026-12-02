@@ -62,7 +62,7 @@
     "CFI",
     "CFII",
     "Multi-Engine",
-    "High Perfomance endorsement",
+    "High Performance endorsement",
     "Complex endorsement",
     "Tail wheel endorsement",
     "A&P",
@@ -229,12 +229,12 @@
    ]
   },
   {
-   "label": "We occassionally upgrade or require occasional out of pocket assessment from the members. How do you feel about contributing once in a while for upgrades or required assessments to the aircraft?",
+   "label": "We occassionally upgrade or require occasional out of pocket assessment from the members. How do you feel about contributing once in a while for upgrades or required upgrades to the aircraft?",
    "type": "paragraph",
    "required": true
   },
   {
-   "label": "Comments?",
+   "label": "Comments or questions?",
    "type": "paragraph",
    "required": false
   }

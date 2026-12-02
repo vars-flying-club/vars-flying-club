@@ -463,12 +463,48 @@ p { margin: 0 0 18px; }
 .form--long textarea:focus { border-color: var(--accent); outline: none; }
 .form--long textarea { resize: vertical; }
 
-.choices { display: flex; flex-wrap: wrap; gap: 8px 22px; }
-.choice {
-  display: inline-flex; align-items: center; gap: 7px;
-  font-size: 15px; cursor: pointer;
+/* Checkbox and radio options.
+   These are <label> elements inside .form, so `.form label { display: grid }`
+   above outranks a bare `.choice` selector and would stack the box on top of
+   its text. Everything here is scoped `.choices .choice` to win that. */
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-top: 4px;
 }
-.choice input { margin: 0; }
+.choices .choice {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 14px 7px 11px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 15px;
+  line-height: 1.3;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+.choices .choice:hover { border-color: var(--accent); }
+.choices .choice:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--paper-alt);
+}
+
+/* .form input styles text boxes; a checkbox must not inherit that padding. */
+.choices .choice input[type="checkbox"],
+.choices .choice input[type="radio"] {
+  flex: 0 0 auto;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  accent-color: var(--accent);
+}
 
 .form--long button { margin-top: 6px; }
 
