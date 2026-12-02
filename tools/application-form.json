@@ -18,8 +18,19 @@
    "required": true
   },
   {
+   "label": "WhatsApp number, if you have one",
+   "type": "short_answer",
+   "required": false,
+   "hint": "We run an active WhatsApp channel for club discussion &mdash; trips, maintenance and scheduling."
+  },
+  {
    "label": "About You",
    "type": "section_header"
+  },
+  {
+   "label": "Tell us how you found our club, and why you are interested in joining.",
+   "type": "paragraph",
+   "required": false
   },
   {
    "label": "What is your primary reason for wanting to joinin a flying club?",

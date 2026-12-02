@@ -646,9 +646,11 @@ def field(item, n):
                 f'        <span class="field__label" id="q{n}-label">{label}{star}</span>\n'
                 f'        {ctl}\n'
                 f'      </div>')
+    hint = item.get('hint')
+    hint_html = f'\n        <span class="field__hint">{hint}</span>' if hint else ''
     return (f'      <label class="field" for="q{n}">\n'
             f'        <span class="field__label">{label}{star}</span>\n'
-            f'        {ctl}\n'
+            f'        {ctl}{hint_html}\n'
             f'      </label>')
 
 
