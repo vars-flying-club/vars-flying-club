@@ -209,7 +209,7 @@
    "required": true
   },
   {
-   "label": "Will you be available to help participate with occasional aircraft maintenance, washing of the plane, and hangar cleaning?",
+   "label": "All members are expected to contribute to the club in some way. This might entail serving as an officer, helping with maintenance, washing the plane from time to time, cleaning the hangar, or other ways. Are you willing to contribute in this manner?",
    "type": "multiple_choice",
    "required": true,
    "options": [
