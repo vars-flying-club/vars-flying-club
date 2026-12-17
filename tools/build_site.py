@@ -552,7 +552,7 @@ page("contact.html", "Contact — VARS Flying Club, Falcon Field, Mesa AZ",
        ============================================================ -->
   <form class="form" action="https://api.web3forms.com/submit" method="POST">
 
-    <input type="hidden" name="access_key" value="f3547748-3929-4799-b546-ac9b09d8d53d">
+    <input type="hidden" name="access_key" value="c3b797b6-dd1e-4e23-ab02-34333fad2e37">
     <input type="hidden" name="subject" value="Enquiry from the VARS Flying Club website">
     <input type="hidden" name="from_name" value="VARS Flying Club website">
     <input type="hidden" name="redirect" value="https://varsflyingclub.com/thanks.html">
@@ -691,10 +691,11 @@ page("apply.html", "Membership Application — VARS Flying Club",
        Posts to Web3Forms, which emails each application on. The access
        key is not a secret — it only says which mailbox to deliver to.
 
-       This key is registered to applications@varsflyingclub.com, which
-       Cloudflare Email Routing fans out to the membership committee. To
-       change who receives applications, edit the routing rule in
-       Cloudflare — nothing on this page needs to change.
+       Both forms use this one key, registered to
+       applications@varsflyingclub.com, which Cloudflare Email Routing fans
+       out to the membership committee. The two are told apart by their
+       "subject" field below. To change who receives them, edit the routing
+       rule in Cloudflare — nothing on this page needs to change.
        ============================================================ -->
   <form class="form form--long" action="https://api.web3forms.com/submit" method="POST">
 
