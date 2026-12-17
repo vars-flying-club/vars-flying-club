@@ -229,7 +229,7 @@
    ]
   },
   {
-   "label": "We occassionally upgrade or require occasional out of pocket assessment from the members. How do you feel about contributing once in a while for upgrades or required upgrades to the aircraft?",
+   "label": "We occasionally ask members for an out-of-pocket contribution toward upgrades, or toward work that goes beyond normal maintenance of the aircraft. Any assessment of this kind must first be passed by a majority vote of the non-probationary members. How do you feel about that?",
    "type": "paragraph",
    "required": true
   },
