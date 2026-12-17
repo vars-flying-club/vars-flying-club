@@ -219,7 +219,7 @@
    ]
   },
   {
-   "label": "Will you be able to commit to attending monthly meetings once a month?",
+   "label": "Are you able to attend monthly meetings when possible? They are held at the Falcon Field club hangar.",
    "type": "multiple_choice",
    "required": true,
    "options": [
