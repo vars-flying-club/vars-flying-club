@@ -209,13 +209,19 @@
    "required": true
   },
   {
-   "label": "All members are expected to contribute to the club in some way. This might entail serving as an officer, helping with maintenance, washing the plane from time to time, cleaning the hangar, or other ways. Are you willing to contribute in this manner?",
-   "type": "multiple_choice",
-   "required": true,
+   "label": "All members are expected to contribute to the club in some way. Which of the following might be of interest to you?",
+   "type": "checkboxes",
+   "required": false,
    "options": [
-    "Yes",
-    "No",
-    null
+    "Serving as a club officer or board member",
+    "Helping with aircraft maintenance",
+    "Washing the plane",
+    "Cleaning and organizing the hangar",
+    "Buying supplies for the club",
+    "Offering instruction or currency flights (CFIs)",
+    "Organizing trips or club events",
+    "Website, scheduling, books or other admin",
+    "Something else — tell us below"
    ]
   },
   {
