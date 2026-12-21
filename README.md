@@ -74,7 +74,7 @@ Two things in `contact.html` must be changed:
 
 1. **The Web3Forms access key.** It is currently the placeholder
    `REPLACE-WITH-YOUR-WEB3FORMS-ACCESS-KEY`. Get a real one free at
-   <https://web3forms.com> — enter the address that should receive enquiries and
+   <https://web3forms.com> — enter the address that should receive inquiries and
    the key is emailed straight back. Paste it into the `access_key` field.
    Until this is done the form will not deliver anything.
 2. **The redirect URL.** It currently points at `varsflyingclub.org`. Change it

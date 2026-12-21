@@ -88,7 +88,7 @@ RECOMMENDED ... depreciated. Please use any other captcha." Deliberate for now
 zero-config: one `<div class="h-captcha" data-captcha="true">` plus their
 script, then enable it in the Web3Forms dashboard). reCaptcha, Cloudflare
 Turnstile and Restrict-to-Domain are all Pro-only. Note hCaptcha adds a puzzle
-users must solve, on the club's only enquiry path.
+users must solve, on the club's only inquiry path.
 
 **Applications: DONE.** `apply.html` rebuilds the old "VARS Prospective Member
 Profile" Google Form (34 questions, recovered to `work/application-form.json`)

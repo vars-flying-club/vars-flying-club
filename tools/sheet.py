@@ -33,7 +33,7 @@ TEMPLATE = open(f'{B}/work/template.html').read()
 
 build({'P','A','M','F'}, 'VARS Aircraft Contact Sheet',
       'Every non-archival photograph on the current Wix site, pulled at full resolution and laid out for selection.',
-      'These are the candidates for the rebuilt Photographs page. Pick roughly ten that show the aeroplane well.',
+      'These are the candidates for the rebuilt Photographs page. Pick roughly ten that show the airplane well.',
       'aircraft-sheet.html', 'Target: about 10 frames.')
 
 build({'H'}, 'VARS History Contact Sheet',

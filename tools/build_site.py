@@ -550,7 +550,7 @@ page("contact.html", "Contact — VARS Flying Club, Falcon Field, Mesa AZ",
        The access key is not a secret — it only says where to deliver mail.
 
        The access key is not a secret — it only says which mailbox to deliver
-       to. To send enquiries somewhere else, get a new key at
+       to. To send inquiries somewhere else, get a new key at
        https://web3forms.com and replace it below.
 
        After sending, people land on thanks.html — that is what "redirect"
@@ -559,7 +559,7 @@ page("contact.html", "Contact — VARS Flying Club, Falcon Field, Mesa AZ",
   <form class="form" action="https://api.web3forms.com/submit" method="POST">
 
     <input type="hidden" name="access_key" value="c3b797b6-dd1e-4e23-ab02-34333fad2e37">
-    <input type="hidden" name="subject" value="Enquiry from the VARS Flying Club website">
+    <input type="hidden" name="subject" value="Inquiry from the VARS Flying Club website">
     <input type="hidden" name="from_name" value="VARS Flying Club website">
     <input type="hidden" name="redirect" value="https://varsflyingclub.com/thanks.html">
 
