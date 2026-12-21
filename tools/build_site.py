@@ -370,6 +370,11 @@ page("join.html", "Membership & Rates — VARS Flying Club, Mesa AZ",
     <li><strong>Payment</strong> &mdash; by Zelle only</li>
   </ul>
 
+  <p><strong>Before you fly on your own</strong>, you will complete a checkout with a
+  CFI and then fly an introductory flight with an experienced club member. That club
+  flight is a requirement of its own, over and above the CFI checkout, and it applies
+  whether you will be flying as pilot in command or from the right seat.</p>
+
   <p>Members are responsible for fueling the aircraft after use. It burns roughly 10.5
   to 13 gallons per hour of tach time at a cruise power setting.</p>
 
