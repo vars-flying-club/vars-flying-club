@@ -219,13 +219,14 @@
    ]
   },
   {
-   "label": "Are you able to attend monthly meetings when possible? They are held at the Falcon Field club hangar.",
+   "label": "How many of the monthly meetings do you expect to attend per year? They are held at the Falcon Field club hangar.",
    "type": "multiple_choice",
    "required": true,
    "options": [
-    "Yes",
-    "No",
-    null
+    "Most of them — 10 to 12",
+    "Often — 7 to 9",
+    "About half — 4 to 6",
+    "A few — 1 to 3"
    ]
   },
   {
