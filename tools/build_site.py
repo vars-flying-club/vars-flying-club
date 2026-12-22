@@ -382,6 +382,11 @@ page("join.html", "Membership & Rates — VARS Flying Club, Mesa AZ",
   <p>Our fixed expenses are covered by the low monthly dues, and the expenses related to
   actually flying the aircraft are factored into the low hourly rate.</p>
 
+  <p>Once in a while something comes up that goes beyond normal maintenance &mdash; an
+  upgrade to the airplane, or a required repair &mdash; and the members cover it with an
+  out-of-pocket contribution. An assessment of that kind must first be passed by a
+  two-thirds vote of the regular members.</p>
+
   <div class="callout">
     <p>Before you apply, it is worth reading <a href="about.html#how-we-run">how we
     run</a> &mdash; we are not a rental operation, and every member is expected to
