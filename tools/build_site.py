@@ -376,6 +376,10 @@ page("join.html", "Membership & Rates — VARS Flying Club, Mesa AZ",
   from the left seat, or, if a member is willing to take you along, ride in the right
   seat and observe.</p>
 
+  <p>After that, pilots with less than 300 hours total time must have made three
+  landings in the club airplane within the previous 60 days in order to fly it. Without
+  them, a checkout with a CFI is required first.</p>
+
   <p>Members are responsible for fueling the aircraft after use. It burns roughly 10.5
   to 13 gallons per hour of tach time at a cruise power setting.</p>
 
