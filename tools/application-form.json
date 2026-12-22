@@ -237,7 +237,7 @@
    ]
   },
   {
-   "label": "We occasionally ask members for an out-of-pocket contribution toward upgrades, or toward work that goes beyond normal maintenance of the aircraft. Any assessment of this kind must first be passed by a majority vote of the non-probationary members. How do you feel about that?",
+   "label": "We occasionally ask members for an out-of-pocket contribution toward upgrades, or toward work that goes beyond normal maintenance of the aircraft. Any assessment of this kind must first be passed by a two-thirds vote of the regular members. How do you feel about that?",
    "type": "paragraph",
    "required": true
   },
