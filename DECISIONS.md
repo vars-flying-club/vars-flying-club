@@ -81,30 +81,46 @@ one stays visible in git history.
 **The `redirect` field still points at the GitHub Pages review URL.** Change it
 to the real domain at cutover, or senders will land on the review address.
 
-**Form spam: honeypot only, and Web3Forms has deprecated it.** `contact.html`
-uses the `botcheck` honeypot, which Web3Forms' own docs now mark "NOT
-RECOMMENDED ... depreciated. Please use any other captcha." Deliberate for now
-— see reasoning below — but if spam starts arriving, the fix is hCaptcha (free,
-zero-config: one `<div class="h-captcha" data-captcha="true">` plus their
-script, then enable it in the Web3Forms dashboard). reCaptcha, Cloudflare
-Turnstile and Restrict-to-Domain are all Pro-only. Note hCaptcha adds a puzzle
-users must solve, on the club's only inquiry path.
+**Form spam: hCaptcha, live on both forms 2026-12-27.** The first spam
+arrived that morning (a lead-gen pitch for home-contractor work). Both forms now
+carry `<div class="h-captcha" data-captcha="true">` plus Web3Forms' script and a
+small guard that blocks a submit before the captcha is solved. Tested from both
+forms by Ted. reCaptcha, Cloudflare Turnstile and Restrict-to-Domain stay
+Pro-only. The `botcheck` honeypot is still in `contact.html`; harmless, but the
+captcha is what does the work.
+
+⚑ **An emailed access key cannot be captcha-protected.** Web3Forms has two ways
+to get a key: the homepage "Create Access Key" box, which mails you one with no
+account behind it, and a form created inside the dashboard. hCaptcha is a
+*dashboard* setting, so the emailed key `c3b797b6-…` could never be protected —
+signing in as applications@varsflyingclub.com showed "create your first form"
+because that key was never in an account. Fix was to create a dashboard form,
+which issued `0f21bf9e-…`, and move both pages onto it. An old key stays valid
+forever and remains public in the page history, so deletion was requested from
+support@web3forms.com on 2026-12-27 along with a report of the spam.
+
+⚑ **Both forms share one key**, so enabling the captcha server-side covers both
+— and would reject whichever form lacked the widget. Deploy the widget to both
+*before* enabling it in the dashboard.
 
 **Applications: DONE.** `apply.html` rebuilds the old "VARS Prospective Member
 Profile" Google Form (34 questions, recovered to `work/application-form.json`)
 because the original form's owner was unreachable. It posts with Web3Forms key
 `0f21bf9e-…`, registered to **applications@varsflyingclub.com**, which
 Cloudflare Email Routing fans out to the membership committee via an Email
-Worker. Tested end to end from the live site 2026-10-01.
+Worker. Tested end to end from the live site 2026-10-01, and again with
+the captcha in place on 2026-12-27.
 
 To change who receives applications, edit the **Cloudflare routing rule** — the
 website needs no change. Past responses to the old Google Form remain with its
 owner and are not recoverable.
 
-**Contact form still goes to Ted's personal Gmail.** `contact.html` is still on
-the original key `f3547748-…`. To move it, create `contact@varsflyingclub.com`
-in Cloudflare, get a key for it at web3forms.com, and swap it in — same
-one-line change as the application form.
+**Contact form: moved to the club address 2026-12-21.** It had been on its own
+key `f3547748-…` delivering to Ted's personal Gmail, and had stopped reaching
+him. Both forms now use `0f21bf9e-…` → applications@varsflyingclub.com, told
+apart by their `subject` field. A dedicated `contact@varsflyingclub.com` with its
+own key would still be tidier, so enquiries and applications could be routed to
+different people from Cloudflare without touching the site.
 
 **Domain: on hold.** Ted is migrating the domain out of Wix separately. Do not
 register anything or touch DNS until that lands. The site stays on
