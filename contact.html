@@ -71,7 +71,7 @@
        After sending, people land on thanks.html — that is what "redirect"
        does. If the domain ever changes, that field has to change with it.
        ============================================================ -->
-  <form class="form" action="https://api.web3forms.com/submit" method="POST">
+  <form id="contact-form" class="form" action="https://api.web3forms.com/submit" method="POST">
 
     <input type="hidden" name="access_key" value="c3b797b6-dd1e-4e23-ab02-34333fad2e37">
     <input type="hidden" name="subject" value="Inquiry from the VARS Flying Club website">
@@ -101,6 +101,8 @@
       <textarea id="f-message" name="message" required></textarea>
     </label>
 
+    <div class="h-captcha" data-captcha="true"></div>
+
     <button type="submit">Send</button>
   </form>
 
@@ -118,5 +120,17 @@
   <p>&copy; 2026 Valley Aircraft Restoration Society. All rights reserved.</p>
 </footer>
 
+<script src="https://web3forms.com/client/script.js" async defer></script>
+<script>
+  // Stop a submit before the captcha is solved, so the visitor sees a prompt
+  // instead of a rejection from Web3Forms.
+  document.getElementById("contact-form").addEventListener("submit", function (e) {
+    var box = this.querySelector("textarea[name=h-captcha-response]");
+    if (box && !box.value) {
+      e.preventDefault();
+      alert("Please confirm you are not a robot before sending.");
+    }
+  });
+</script>
 </body>
 </html>

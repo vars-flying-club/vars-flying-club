@@ -5,6 +5,8 @@ identical across every page while the site is being scaffolded."""
 
 import json, os
 
+# NOTE: absolute, so running this script from ANY copy of the repo writes into the
+# real site and overwrites hand edits. See tools/README.md before running it.
 R = os.path.expanduser('~/Desktop/vars-flying-club-site')
 W = os.path.expanduser('~/Desktop/vars-flying-club')
 
@@ -62,7 +64,7 @@ JSONLD = """
 </script>"""
 
 
-def page(fname, title, desc, hero, body, wide=False):
+def page(fname, title, desc, hero, body, wide=False, scripts=""):
     canonical = f"{SITE}/" if fname == "index.html" else f"{SITE}/{fname}"
     robots = ('\n<meta name="robots" content="noindex, follow">'
               if fname in NOINDEX else "")
@@ -113,12 +115,31 @@ def page(fname, title, desc, hero, body, wide=False):
   <p><a href="contact.html">Contact</a> &middot; <a href="{SCHED}" target="_blank" rel="noopener">Member Login</a></p>
   <p>&copy; 2026 Valley Aircraft Restoration Society. All rights reserved.</p>
 </footer>
-
+{scripts}
 </body>
 </html>
 """
     open(os.path.join(R, fname), 'w').write(html)
     return fname
+
+
+def captcha_scripts(form_id):
+    """Web3Forms' hCaptcha loader, plus a guard so an unsolved captcha prompts
+    the visitor instead of being rejected by the API."""
+    return (
+        '<script src="https://web3forms.com/client/script.js" async defer></script>\n'
+        '<script>\n'
+        '  // Stop a submit before the captcha is solved, so the visitor sees a prompt\n'
+        '  // instead of a rejection from Web3Forms.\n'
+        f'  document.getElementById("{form_id}").addEventListener("submit", function (e) {{\n'
+        '    var box = this.querySelector("textarea[name=h-captcha-response]");\n'
+        '    if (box && !box.value) {\n'
+        '      e.preventDefault();\n'
+        '      alert("Please confirm you are not a robot before sending.");\n'
+        '    }\n'
+        '  });\n'
+        '</script>'
+    )
 
 
 def banner(h1, sub=None):
@@ -565,7 +586,7 @@ page("contact.html", "Contact — VARS Flying Club, Falcon Field, Mesa AZ",
        After sending, people land on thanks.html — that is what "redirect"
        does. If the domain ever changes, that field has to change with it.
        ============================================================ -->
-  <form class="form" action="https://api.web3forms.com/submit" method="POST">
+  <form id="contact-form" class="form" action="https://api.web3forms.com/submit" method="POST">
 
     <input type="hidden" name="access_key" value="c3b797b6-dd1e-4e23-ab02-34333fad2e37">
     <input type="hidden" name="subject" value="Inquiry from the VARS Flying Club website">
@@ -595,6 +616,8 @@ page("contact.html", "Contact — VARS Flying Club, Falcon Field, Mesa AZ",
       <textarea id="f-message" name="message" required></textarea>
     </label>
 
+    <div class="h-captcha" data-captcha="true"></div>
+
     <button type="submit">Send</button>
   </form>
 
@@ -603,7 +626,7 @@ page("contact.html", "Contact — VARS Flying Club, Falcon Field, Mesa AZ",
   <p>Falcon Field Airport (KFFZ), Mesa, Arizona. The club hangar is reached through the
   entry gate &mdash;
   <a href="https://goo.gl/maps/TTKYU6vAezL2" target="_blank" rel="noopener">see it on Google Maps</a>.</p>
-""")
+""", scripts=captcha_scripts("contact-form"))
 
 # ------------------------------------------------------------------ Thanks
 page("thanks.html", "Thank You — VARS Flying Club",
@@ -712,7 +735,7 @@ page("apply.html", "Membership Application — VARS Flying Club",
        "subject" field below. To change who receives them, edit the routing
        rule in Cloudflare — nothing on this page needs to change.
        ============================================================ -->
-  <form class="form form--long" action="https://api.web3forms.com/submit" method="POST">
+  <form id="apply-form" class="form form--long" action="https://api.web3forms.com/submit" method="POST">
 
     <input type="hidden" name="access_key" value="c3b797b6-dd1e-4e23-ab02-34333fad2e37">
     <input type="hidden" name="subject" value="Membership application from the VARS website">
@@ -724,9 +747,11 @@ page("apply.html", "Membership Application — VARS Flying Club",
 
 """ + "\n\n".join(blocks) + """
 
+    <div class="h-captcha" data-captcha="true"></div>
+
     <button type="submit">Send application</button>
   </form>
-""")
+""", scripts=captcha_scripts("apply-form"))
 
 # ------------------------------------------------------------------ Applied
 page("applied.html", "Application Received — VARS Flying Club",

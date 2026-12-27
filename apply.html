@@ -65,7 +65,7 @@
        change who receives applications, edit the routing rule in
        Cloudflare — nothing on this page needs to change.
        ============================================================ -->
-  <form class="form form--long" action="https://api.web3forms.com/submit" method="POST">
+  <form id="apply-form" class="form form--long" action="https://api.web3forms.com/submit" method="POST">
 
     <input type="hidden" name="access_key" value="c3b797b6-dd1e-4e23-ab02-34333fad2e37">
     <input type="hidden" name="subject" value="Membership application from the VARS website">
@@ -228,6 +228,8 @@
       </label>
     </fieldset>
 
+    <div class="h-captcha" data-captcha="true"></div>
+
     <button type="submit">Send application</button>
   </form>
 
@@ -239,5 +241,17 @@
   <p>&copy; 2026 Valley Aircraft Restoration Society. All rights reserved.</p>
 </footer>
 
+<script src="https://web3forms.com/client/script.js" async defer></script>
+<script>
+  // Stop a submit before the captcha is solved, so the visitor sees a prompt
+  // instead of a rejection from Web3Forms.
+  document.getElementById("apply-form").addEventListener("submit", function (e) {
+    var box = this.querySelector("textarea[name=h-captcha-response]");
+    if (box && !box.value) {
+      e.preventDefault();
+      alert("Please confirm you are not a robot before sending.");
+    }
+  });
+</script>
 </body>
 </html>

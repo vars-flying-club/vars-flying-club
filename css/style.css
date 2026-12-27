@@ -527,3 +527,10 @@ p { margin: 0 0 18px; }
   line-height: 1.45;
   color: var(--ink-soft);
 }
+
+/* hCaptcha widget — give it room, and let it shrink on a narrow phone */
+.h-captcha { margin: 6px 0 2px; min-height: 78px; }
+.h-captcha iframe { max-width: 100%; }
+@media (max-width: 360px) {
+  .h-captcha { transform: scale(.85); transform-origin: left top; }
+}
