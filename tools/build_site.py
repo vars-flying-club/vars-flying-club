@@ -588,7 +588,7 @@ page("contact.html", "Contact — VARS Flying Club, Falcon Field, Mesa AZ",
        ============================================================ -->
   <form id="contact-form" class="form" action="https://api.web3forms.com/submit" method="POST">
 
-    <input type="hidden" name="access_key" value="c3b797b6-dd1e-4e23-ab02-34333fad2e37">
+    <input type="hidden" name="access_key" value="0f21bf9e-d00e-486a-98ae-180594317840">
     <input type="hidden" name="subject" value="Inquiry from the VARS Flying Club website">
     <input type="hidden" name="from_name" value="VARS Flying Club website">
     <input type="hidden" name="redirect" value="https://varsflyingclub.com/thanks.html">
@@ -737,7 +737,7 @@ page("apply.html", "Membership Application — VARS Flying Club",
        ============================================================ -->
   <form id="apply-form" class="form form--long" action="https://api.web3forms.com/submit" method="POST">
 
-    <input type="hidden" name="access_key" value="c3b797b6-dd1e-4e23-ab02-34333fad2e37">
+    <input type="hidden" name="access_key" value="0f21bf9e-d00e-486a-98ae-180594317840">
     <input type="hidden" name="subject" value="Membership application from the VARS website">
     <input type="hidden" name="from_name" value="VARS Flying Club website">
     <input type="hidden" name="redirect" value="https://varsflyingclub.com/applied.html">

@@ -93,7 +93,7 @@ users must solve, on the club's only inquiry path.
 **Applications: DONE.** `apply.html` rebuilds the old "VARS Prospective Member
 Profile" Google Form (34 questions, recovered to `work/application-form.json`)
 because the original form's owner was unreachable. It posts with Web3Forms key
-`c3b797b6-…`, registered to **applications@varsflyingclub.com**, which
+`0f21bf9e-…`, registered to **applications@varsflyingclub.com**, which
 Cloudflare Email Routing fans out to the membership committee via an Email
 Worker. Tested end to end from the live site 2026-10-01.
 
