@@ -652,17 +652,22 @@ FORM = json.load(open(f'{W}/work/application-form.json'))
 
 def field(item, n):
     """One question. The input's `name` is the question text itself, because
-    Web3Forms uses it as the label in the email it sends."""
+    Web3Forms uses it as the label in the email it sends. An item may override
+    `name` (the email field uses name="email", which Web3Forms turns into the
+    Reply-To), `id`, `input_type` and `autocomplete`."""
     label = " ".join(item['label'].split())
-    nm = label.replace('"', "'")
+    nm = item.get('name') or label.replace('"', "'")
+    fid = item.get('id') or f"q{n}"
     req = item.get('required', False)
     star = ' <abbr title="required">*</abbr>' if req else ''
     r = ' required' if req else ''
     t = item['type']
     opts = [o for o in item.get('options', []) if o]
+    ac = item.get('autocomplete')
+    ac_attr = f' autocomplete="{ac}"' if ac else ''
 
     if t == 'paragraph':
-        ctl = f'<textarea id="q{n}" name="{nm}"{r} rows="3"></textarea>'
+        ctl = f'<textarea id="{fid}" name="{nm}"{r} rows="3"></textarea>'
     elif t in ('multiple_choice', 'dropdown'):
         ctl = '<div class="choices">' + "".join(
             f'<label class="choice"><input type="radio" name="{nm}" '
@@ -672,20 +677,21 @@ def field(item, n):
             f'<label class="choice"><input type="checkbox" name="{nm}" '
             f'value="{o}"> {o}</label>' for o in opts) + '</div>'
     else:
-        ctl = f'<input id="q{n}" name="{nm}" type="text"{r}>'
+        it_type = item.get('input_type', 'text')
+        ctl = f'<input id="{fid}" name="{nm}" type="{it_type}"{ac_attr}{r}>'
 
     # A choice question is a group of inputs, not one control, so it cannot be
     # a <label> — and it must not be a <p> either, since a <p> may not contain
     # a <div> and the browser would silently split it apart. role="group" plus
     # aria-labelledby gives the group an accessible name instead.
     if t in ('multiple_choice', 'dropdown', 'checkboxes'):
-        return (f'      <div class="field" role="group" aria-labelledby="q{n}-label">\n'
-                f'        <span class="field__label" id="q{n}-label">{label}{star}</span>\n'
+        return (f'      <div class="field" role="group" aria-labelledby="{fid}-label">\n'
+                f'        <span class="field__label" id="{fid}-label">{label}{star}</span>\n'
                 f'        {ctl}\n'
                 f'      </div>')
     hint = item.get('hint')
     hint_html = f'\n        <span class="field__hint">{hint}</span>' if hint else ''
-    return (f'      <label class="field" for="q{n}">\n'
+    return (f'      <label class="field" for="{fid}">\n'
             f'        <span class="field__label">{label}{star}</span>\n'
             f'        {ctl}{hint_html}\n'
             f'      </label>')

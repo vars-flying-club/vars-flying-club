@@ -13,6 +13,16 @@
    "required": true
   },
   {
+   "label": "Email address",
+   "type": "short_answer",
+   "required": true,
+   "name": "email",
+   "input_type": "email",
+   "id": "q-email",
+   "hint": "This is where we will reply.",
+   "autocomplete": "email"
+  },
+  {
    "label": "Phone #",
    "type": "short_answer",
    "required": true
